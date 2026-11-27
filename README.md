@@ -4,6 +4,8 @@
 
 Scrape product catalogs from any e-shop and match the same products across shops, with no EAN or GTIN needed. Works from Claude, Claude Code, Cursor, Codex, VS Code and any other MCP client.
 
+**Using Claude?** [Add DeepScout from the Claude directory](https://claude.ai/directory/deepscout).
+
 DeepScout ([deepscout.ai](https://deepscout.ai/en/dev)) hosts the server, so you install nothing. You write what you want in plain language, and the agent calls the DeepScout API for you.
 
 ```
@@ -30,7 +32,9 @@ Start a session, run `/mcp`, select **deepscout**, then **Authenticate**.
 
 ### Claude (claude.ai and Claude Desktop)
 
-Open **Settings → Connectors** and click **Add custom connector**. Enter the name `DeepScout` and the server URL, then click **Connect**.
+DeepScout is in the Claude directory. Open the [DeepScout listing](https://claude.ai/directory/deepscout), click **Add**, then **Connect** and sign in to DeepScout.
+
+You can also add it by hand: open **Settings → Connectors**, click **Add custom connector**, enter the name `DeepScout` and the server URL, then click **Connect**. In a Team or Enterprise organization, an owner adds the connector for the organization first.
 
 ### Cursor
 
@@ -160,6 +164,7 @@ See [deepscout.ai/dev](https://deepscout.ai/en/dev) for details.
 
 ## Links
 
+- Claude directory: [claude.ai/directory/deepscout](https://claude.ai/directory/deepscout)
 - Documentation: [docs.deepscout.ai/api/mcp](https://docs.deepscout.ai/api/mcp)
 - REST API: [docs.deepscout.ai](https://docs.deepscout.ai)
 - Website: [deepscout.ai/dev](https://deepscout.ai/en/dev)
