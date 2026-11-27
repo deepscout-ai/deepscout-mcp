@@ -1,5 +1,6 @@
 {
   "name": "deepscout",
+  "displayName": "DeepScout",
   "version": "1.0.0",
   "description": "E-commerce web scraping and product matching in Claude. Export the product catalog of any online store, compare your prices with competitors, find the same products across shops even without EAN, and refresh the prices of a list of product URLs.",
   "author": {
@@ -7,10 +8,13 @@
     "email": "support@deepscout.ai",
     "url": "https://deepscout.ai/en/dev"
   },
-  "homepage": "https://docs.deepscout.ai/api/mcp",
+  "homepage": "https://deepscout.ai/en/dev",
+  "documentationUrl": "https://docs.deepscout.ai/api/mcp",
   "repository": "https://github.com/deepscout-ai/deepscout-mcp",
   "license": "MIT",
   "privacyPolicyUrl": "https://deepscout.ai/en/privacy",
+  "termsOfServiceUrl": "https://deepscout.ai/en/terms",
+  "supportUrl": "mailto:support@deepscout.ai",
   "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "ecommerce",
