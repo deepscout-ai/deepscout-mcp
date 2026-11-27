@@ -119,7 +119,7 @@ Create a key in the [console](https://console.deepscout.ai) under **Settings →
 
 ```bash
 claude mcp add --transport http deepscout https://mcp.deepscout.ai/mcp \
-  --header "Authorization: Bearer $SCOUT_API_KEY"
+  --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
 A key for one project keeps the agent inside that project.
