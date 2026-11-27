@@ -18,6 +18,27 @@ https://mcp.deepscout.ai/mcp
 - **Match products across shops.** Find the same product in your shop and in your competitors' shops, by name, parameters and images. Product matching works when the shops share no EAN, GTIN or SKU.
 - **Use the data.** Download the exports and let the agent compare your prices with the market or find the products your competitors sell and you do not.
 
+## Claude plugin
+
+The plugin adds the DeepScout MCP server and four skills, so Claude knows when and how to use DeepScout: compare prices with competitors, export a store's catalog, match products across stores and refresh the prices of a list of product URLs.
+
+In Claude Code:
+
+```
+/plugin install deepscout --marketplace deepscout-ai/deepscout-mcp
+```
+
+Then run `/mcp`, select **deepscout** and choose **Authenticate**.
+
+| Skill | What Claude does with it |
+|---|---|
+| `competitor-prices` | Scrapes your store and your competitors, matches the products and shows where you are more expensive or cheaper. |
+| `catalog-export` | Exports every product of a store: name, prices, availability, brand, images, EAN and URL. |
+| `product-matching` | Finds the same products across stores without EAN, with assortment gaps and overlap. |
+| `price-refresh` | Gets the current price and availability of a list of product URLs. |
+
+Each skill shows the free sample first and asks you before any paid job. The plugin sends your requests only to the DeepScout MCP server at `mcp.deepscout.ai`.
+
 ## Setup
 
 The server uses the Streamable HTTP transport and OAuth 2.1 sign-in. Add the server URL to your client and start the sign-in. The client opens the DeepScout console. Sign in with Google or GitHub; your first sign-in creates your account.

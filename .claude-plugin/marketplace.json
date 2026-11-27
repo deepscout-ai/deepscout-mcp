@@ -1,0 +1,15 @@
+{
+  "name": "deepscout",
+  "description": "DeepScout plugins for Claude: e-commerce web scraping and product matching.",
+  "owner": {
+    "name": "DeepScout",
+    "email": "support@deepscout.ai"
+  },
+  "plugins": [
+    {
+      "name": "deepscout",
+      "source": "./",
+      "description": "E-commerce web scraping and product matching: store catalogs, competitor prices, the same products across shops."
+    }
+  ]
+}
