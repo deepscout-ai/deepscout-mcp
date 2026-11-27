@@ -32,9 +32,9 @@ Start a session, run `/mcp`, select **deepscout**, then **Authenticate**.
 
 ### Claude (claude.ai and Claude Desktop)
 
-DeepScout is in the Claude directory. Open the [DeepScout listing](https://claude.ai/directory/deepscout), click **Add**, then **Connect** and sign in to DeepScout.
+Open [DeepScout in the Claude directory](https://claude.ai/directory/deepscout), connect it and sign in to DeepScout. In a Team or Enterprise organization, an owner adds the connector first.
 
-You can also add it by hand: open **Settings → Connectors**, click **Add custom connector**, enter the name `DeepScout` and the server URL, then click **Connect**. In a Team or Enterprise organization, an owner adds the connector for the organization first.
+Connecting with an API key instead of the sign-in? See the [documentation](https://docs.deepscout.ai/api/mcp).
 
 ### Cursor
 
