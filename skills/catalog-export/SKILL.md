@@ -1,6 +1,6 @@
 ---
 name: catalog-export
-description: Export the full product catalog of any online store with DeepScout, Shopify or any other platform, also behind anti-bot protection. Gives every product with name, price, regular price, availability, brand, category, images, EAN when the store shows it, and the product URL, as a file. Use for scraping all products from an e-commerce website, a product feed or CSV of a store, getting a competitor's assortment, or product data for an app, an AI agent or a price comparison site, also when the user does not name DeepScout.
+description: Export the full product catalog of any online store with DeepScout, Shopify or any other platform. Gives every product with name, price, regular price, availability, brand, category, images, EAN when the store shows it, and the product URL, as a file. Use for scraping all products from an e-commerce website, a product feed or CSV of a store, getting a competitor's assortment, or product data for an app, an AI agent or a price comparison site, also when the user does not name DeepScout.
 ---
 
 # Export the product catalog of a store

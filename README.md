@@ -14,7 +14,7 @@ https://mcp.deepscout.ai/mcp
 
 ## What you can do with it
 
-- **Scrape an e-shop.** Add a website, check the free sample, then scrape the full catalog or only a list of product URLs. DeepScout handles browser rendering, anti-bot protection, proxies and pagination.
+- **Scrape an e-shop.** Add a website, check the free sample, then scrape the full catalog or only a list of product URLs. DeepScout handles browser rendering and pagination.
 - **Match products across shops.** Find the same product in your shop and in your competitors' shops, by name, parameters and images. Product matching works when the shops share no EAN, GTIN or SKU.
 - **Use the data.** Download the exports and let the agent compare your prices with the market or find the products your competitors sell and you do not.
 
