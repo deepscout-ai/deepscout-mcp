@@ -1,18 +1,8 @@
-# DeepScout MCP server
+# DeepScout
 
-Scrape product catalogs from any e-shop and match the same products across shops, with no EAN or GTIN needed. Works in Claude, Claude Code and other MCP clients.
+E-commerce web scraping and product matching in Claude. DeepScout gets the product catalog of an online store (names, prices, availability, brand, images, EAN) and finds the same products across stores, also when they share no EAN, GTIN or SKU.
 
-DeepScout ([deepscout.ai](https://deepscout.ai/en/dev)) hosts the server, so nothing runs on your computer. You write what you want in plain language, and the agent calls the DeepScout API for you.
-
-## What you can do with it
-
-- **Scrape an e-shop.** Add a website, check the free sample, then scrape the full catalog or only a list of product URLs. DeepScout handles browser rendering and pagination.
-- **Match products across shops.** Find the same product in your shop and in your competitors' shops, by name, parameters and images. Product matching works when the shops share no EAN, GTIN or SKU.
-- **Use the data.** Get the exports and let the agent compare your prices with the market or find the products your competitors sell and you do not.
-
-## Claude plugin
-
-The plugin adds the DeepScout MCP server and four skills, so Claude knows when and how to use DeepScout: compare prices with competitors, export a store's catalog, match products across stores and refresh the prices of a list of product URLs. The first time Claude uses DeepScout, you sign in with Google or GitHub; your first sign-in creates your account.
+## Skills
 
 | Skill | What Claude does with it |
 |---|---|
@@ -23,69 +13,16 @@ The plugin adds the DeepScout MCP server and four skills, so Claude knows when a
 
 Each skill shows the free sample first and asks you before any paid job. The plugin sends your requests only to the DeepScout MCP server at `mcp.deepscout.ai`.
 
-## Tools
-
-| Tool | What it does |
-|---|---|
-| `scout_list_projects` | Lists your projects and the customer that pays for each one. |
-| `scout_create_project` | Creates a project, e.g. for another client or market. |
-| `scout_list_websites` | Lists the websites of a project with their current job and full scrape estimate. |
-| `scout_analyze_website` | Adds a website to a project. DeepScout analyzes it and scrapes free sample products. |
-| `scout_get_sample` | Gives a temporary URL of the sample products of a website. |
-| `scout_scrape_website` | Creates a scraping job for the full catalog or for a list of product URLs. |
-| `scout_get_url_results` | Gives the result of each URL of a URL scrape. |
-| `scout_match_websites` | Creates a matching job, or the free matching sample of the project. |
-| `scout_list_jobs` | Lists the newest jobs of a kind in a project. |
-| `scout_get_job` | Reads an analysis, scraping or matching job: status, progress, estimate and charge. |
-| `scout_approve_job` | Approves a scraping or matching job. This charges your credit. |
-| `scout_cancel_job` | Cancels a job that waits for approval. Nothing is charged. |
-| `scout_list_exports` | Lists the export files of a project. |
-| `scout_get_export` | Gives a temporary URL of one export file. |
-| `scout_get_balance` | Reads your credit: total, held and spendable. |
-
-Only `scout_approve_job` charges your credit. The server tells the agent to show you the price and wait for your answer first. Keep your client's confirmation prompt on for this tool. The read-only tools (`scout_list_*`, `scout_get_*`) carry the `readOnlyHint` annotation.
-
-## Example prompts
-
-Change the values in brackets.
-
-**Add a competitor and check the sample**
-
-> Add `[https://www.example-shop.com]` to my DeepScout project `[Default project]`. The market is `[DE]` and the currency is `[EUR]`. Wait until the analysis is complete. Then get the sample and tell me which fields are often empty or look wrong. Do not start a paid scrape.
-
-**Match my products with competitors**
-
-> In my DeepScout project `[Default project]`, `[my-shop.com]` is my website and `[competitor-a.com, competitor-b.com]` are my competitors. Run the free matching sample first. When it is complete, show me 10 matched pairs from the export. Then create the full matching, show me the price and wait for my approval.
-
-**Compare my prices with the market**
-
-> Get the matches export of my DeepScout project `[Default project]` and the product export of each website in it. For each of my products that has at least one competitor, compare my price with the lowest competitor price. List the 20 products with the largest difference in percent.
-
-**Find gaps in my assortment**
-
-> Get the matches export of my DeepScout project `[Default project]`. My website is `[my-shop.com]`. List the products that two or more competitors sell and my website does not, with the lowest price. Sort them by the number of competitors.
-
-More prompts are in the [documentation](https://docs.deepscout.ai/api/mcp).
-
 ## Pricing
 
-Usage-based, paid from prepaid credit. New accounts get €10 of credit. The same prices as the API:
+Usage-based, paid from prepaid credit. New accounts get €10 of credit.
 
 - Website analysis and sample data: 10 shops a month free, then €0.50 per analysis
 - Scraping: from €0.40 per 1,000 products
 - Matching: €7 per 1,000 products, with a free matching sample first
 
-See [deepscout.ai/dev](https://deepscout.ai/en/dev) for details.
-
-## Notes
-
-- Jobs run at a rate that each e-shop accepts. A scrape of 100,000 products can take a day. You can close the conversation and ask about the job later.
-- The agent cannot top up credit. Top up in the [console](https://console.deepscout.ai).
-
 ## Links
 
-- Claude directory: [claude.ai/directory/deepscout](https://claude.ai/directory/deepscout)
 - Documentation: [docs.deepscout.ai/api/mcp](https://docs.deepscout.ai/api/mcp)
-- REST API: [docs.deepscout.ai](https://docs.deepscout.ai)
 - Website: [deepscout.ai/dev](https://deepscout.ai/en/dev)
 - Support: [support@deepscout.ai](mailto:support@deepscout.ai)
