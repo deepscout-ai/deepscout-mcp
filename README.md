@@ -1,20 +1,14 @@
 # DeepScout MCP server
 
-Scrape product catalogs from any e-shop and match the same products across shops, with no EAN or GTIN needed. Works from Claude, Claude Code, Cursor, Codex, VS Code and any other MCP client.
-
-**Using Claude?** [Add DeepScout from the Claude directory](https://claude.ai/directory/deepscout).
+Scrape product catalogs from any e-shop and match the same products across shops, with no EAN or GTIN needed. Works in Claude, Claude Code and other MCP clients.
 
 DeepScout ([deepscout.ai](https://deepscout.ai/en/dev)) hosts the server, so nothing runs on your computer. You write what you want in plain language, and the agent calls the DeepScout API for you.
-
-Server URL: https://mcp.deepscout.ai/mcp
-
-Setup for every client is in the [documentation](https://docs.deepscout.ai/api/mcp).
 
 ## What you can do with it
 
 - **Scrape an e-shop.** Add a website, check the free sample, then scrape the full catalog or only a list of product URLs. DeepScout handles browser rendering and pagination.
 - **Match products across shops.** Find the same product in your shop and in your competitors' shops, by name, parameters and images. Product matching works when the shops share no EAN, GTIN or SKU.
-- **Use the data.** Download the exports and let the agent compare your prices with the market or find the products your competitors sell and you do not.
+- **Use the data.** Get the exports and let the agent compare your prices with the market or find the products your competitors sell and you do not.
 
 ## Claude plugin
 
@@ -36,13 +30,13 @@ Each skill shows the free sample first and asks you before any paid job. The plu
 | `scout_list_projects` | Lists your projects and the customer that pays for each one. |
 | `scout_create_project` | Creates a project, e.g. for another client or market. |
 | `scout_list_websites` | Lists the websites of a project with their current job and full scrape estimate. |
-| `scout_analyze_website` | Adds a website to a project. The setup job analyzes it and scrapes free sample products. |
+| `scout_analyze_website` | Adds a website to a project. DeepScout analyzes it and scrapes free sample products. |
 | `scout_get_sample` | Gives a temporary URL of the sample products of a website. |
 | `scout_scrape_website` | Creates a scraping job for the full catalog or for a list of product URLs. |
 | `scout_get_url_results` | Gives the result of each URL of a URL scrape. |
 | `scout_match_websites` | Creates a matching job, or the free matching sample of the project. |
 | `scout_list_jobs` | Lists the newest jobs of a kind in a project. |
-| `scout_get_job` | Reads a setup, scraping or matching job: status, progress, estimate and charge. |
+| `scout_get_job` | Reads an analysis, scraping or matching job: status, progress, estimate and charge. |
 | `scout_approve_job` | Approves a scraping or matching job. This charges your credit. |
 | `scout_cancel_job` | Cancels a job that waits for approval. Nothing is charged. |
 | `scout_list_exports` | Lists the export files of a project. |
@@ -57,7 +51,7 @@ Change the values in brackets.
 
 **Add a competitor and check the sample**
 
-> Add `[https://www.example-shop.com]` to my DeepScout project `[Default project]`. The market is `[DE]` and the currency is `[EUR]`. Wait until the setup job is complete. Then download the sample and tell me which fields are often empty or look wrong. Do not start a paid scrape.
+> Add `[https://www.example-shop.com]` to my DeepScout project `[Default project]`. The market is `[DE]` and the currency is `[EUR]`. Wait until the analysis is complete. Then get the sample and tell me which fields are often empty or look wrong. Do not start a paid scrape.
 
 **Match my products with competitors**
 
