@@ -1,16 +1,14 @@
 # DeepScout MCP server
 
-[![Listed on HookMCP](https://hookmcp.com/badge.svg)](https://hookmcp.com)
-
 Scrape product catalogs from any e-shop and match the same products across shops, with no EAN or GTIN needed. Works from Claude, Claude Code, Cursor, Codex, VS Code and any other MCP client.
 
 **Using Claude?** [Add DeepScout from the Claude directory](https://claude.ai/directory/deepscout).
 
-DeepScout ([deepscout.ai](https://deepscout.ai/en/dev)) hosts the server, so you install nothing. You write what you want in plain language, and the agent calls the DeepScout API for you.
+DeepScout ([deepscout.ai](https://deepscout.ai/en/dev)) hosts the server, so nothing runs on your computer. You write what you want in plain language, and the agent calls the DeepScout API for you.
 
-```
-https://mcp.deepscout.ai/mcp
-```
+Server URL: https://mcp.deepscout.ai/mcp
+
+Setup for every client is in the [documentation](https://docs.deepscout.ai/api/mcp).
 
 ## What you can do with it
 
@@ -20,15 +18,7 @@ https://mcp.deepscout.ai/mcp
 
 ## Claude plugin
 
-The plugin adds the DeepScout MCP server and four skills, so Claude knows when and how to use DeepScout: compare prices with competitors, export a store's catalog, match products across stores and refresh the prices of a list of product URLs.
-
-In Claude Code:
-
-```
-/plugin install deepscout --marketplace deepscout-ai/deepscout-mcp
-```
-
-Then run `/mcp`, select **deepscout** and choose **Authenticate**.
+The plugin adds the DeepScout MCP server and four skills, so Claude knows when and how to use DeepScout: compare prices with competitors, export a store's catalog, match products across stores and refresh the prices of a list of product URLs. The first time Claude uses DeepScout, you sign in with Google or GitHub; your first sign-in creates your account.
 
 | Skill | What Claude does with it |
 |---|---|
@@ -38,91 +28,6 @@ Then run `/mcp`, select **deepscout** and choose **Authenticate**.
 | `price-refresh` | Gets the current price and availability of a list of product URLs. |
 
 Each skill shows the free sample first and asks you before any paid job. The plugin sends your requests only to the DeepScout MCP server at `mcp.deepscout.ai`.
-
-## Setup
-
-The server uses the Streamable HTTP transport and OAuth 2.1 sign-in. Add the server URL to your client and start the sign-in. The client opens the DeepScout console. Sign in with Google or GitHub; your first sign-in creates your account.
-
-### Claude Code
-
-```bash
-claude mcp add --transport http deepscout https://mcp.deepscout.ai/mcp
-```
-
-Start a session, run `/mcp`, select **deepscout**, then **Authenticate**.
-
-### Claude (claude.ai and Claude Desktop)
-
-Open [DeepScout in the Claude directory](https://claude.ai/directory/deepscout), connect it and sign in to DeepScout. In a Team or Enterprise organization, an owner adds the connector first.
-
-Connecting with an API key instead of the sign-in? See the [documentation](https://docs.deepscout.ai/api/mcp).
-
-### Cursor
-
-Add to `~/.cursor/mcp.json` or `.cursor/mcp.json` in your project:
-
-```json
-{
-  "mcpServers": {
-    "deepscout": {
-      "url": "https://mcp.deepscout.ai/mcp"
-    }
-  }
-}
-```
-
-Open **Cursor Settings → MCP** and click **Connect** next to deepscout.
-
-### Codex
-
-```bash
-codex mcp add deepscout --url https://mcp.deepscout.ai/mcp
-```
-
-If Codex does not open the sign-in, run `codex mcp login deepscout`.
-
-### VS Code
-
-Add to `.vscode/mcp.json` in your workspace:
-
-```json
-{
-  "servers": {
-    "deepscout": {
-      "type": "http",
-      "url": "https://mcp.deepscout.ai/mcp"
-    }
-  }
-}
-```
-
-Click **Start** above the server in the file.
-
-### Clients with local (stdio) servers only
-
-```json
-{
-  "mcpServers": {
-    "deepscout": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.deepscout.ai/mcp"]
-    }
-  }
-}
-```
-
-`mcp-remote` needs Node.js 18 or later.
-
-### With an API key instead of the sign-in
-
-Create a key in the [console](https://console.deepscout.ai) under **Settings → API keys** and send it in the `Authorization` header:
-
-```bash
-claude mcp add --transport http deepscout https://mcp.deepscout.ai/mcp \
-  --header "Authorization: Bearer YOUR_API_KEY"
-```
-
-A key for one project keeps the agent inside that project.
 
 ## Tools
 
