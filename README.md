@@ -174,7 +174,7 @@ Usage-based, paid from prepaid credit. New accounts get €10 of credit. The sam
 
 - Website analysis and sample data: 10 shops a month free, then €0.50 per analysis
 - Scraping: from €0.40 per 1,000 products
-- Matching: €7 per 1,000 products, with a free matching sample first
+- Matching: €3 per 1,000 of your products for each competitor, with a free matching sample first
 
 See [deepscout.ai/dev](https://deepscout.ai/en/dev) for details.
 
